@@ -1,0 +1,786 @@
+\documentclass[
+	% -- opções da classe memoir --
+    article,
+	12pt,				% tamanho da fonte
+	%openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	oneside,			% para impressão em um só lado. Oposto a oneside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	french,				% idioma adicional para hifenização
+	spanish,			% idioma adicional para hifenização
+    english,			% o último idioma é o principal do documento
+	% brazil,				% o último idioma é o principal do documento
+	]{abntex2}
+
+
+
+
+% ---
+% PACOTES
+% ---
+
+
+
+% ---
+% Pacotes fundamentais para o abnTeX (não mexer)
+% ---
+\usepackage{lmodern}			                      % Usa a fonte Latin Modern
+% \usepackage{mathptmx}                                 % Fonte times new romam no texto
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries} % Fonte times new romam em negrito nos itens
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+\graphicspath{{figs/}}
+% ---
+
+% ---
+% Pacotes do usuário (pode mexer)
+% ---
+\usepackage{setspace}
+\usepackage{grffile}
+\usepackage{listings}
+\usepackage{inconsolata} % Optional: better monospaced font            % para não mostrar o endereço local da figura na legenda
+
+% Pacotes de equações e símbolos matemáticos
+\usepackage{bm}
+\usepackage{isomath}
+\usepackage{amsmath}
+\DeclareMathOperator{\Tr}{Tr}
+\usepackage{bbm}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{wasysym}
+
+% ---
+% Pacotes de citações (se for trabalho para o Brasil, não mexer)
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}			         % Citações padrão ABNT
+
+
+% --- 
+% CONFIGURAÇÕES DE PACOTES
+% --- 
+
+% Para iniciar capítulos na mesma página, pulando apenas uma linha
+\setlength\afterchapskip{\lineskip}
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+%% Para projetos FAPESP, não precisa (fiz as folhas de rosto a mão)
+%% ---
+%% Informações de dados para CAPA e FOLHA DE ROSTO
+%% ---
+%\titulo{}
+%\autor{}
+%\local{}
+%\data{}
+%\instituicao{}
+%
+%\tipotrabalho{}
+%% O preambulo deve conter o tipo do trabalho, o objetivo, 
+%% o nome da instituição e a área de concentração 
+%\preambulo{}
+%% ---
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+	pdftitle={\@title}, 
+	pdfauthor={\@author},
+    pdfsubject={\imprimirpreambulo},
+	pdfcreator={LaTeX with abnTeX2},
+		%pdfkeywords={abnt}{latex}{abntex}{abntex2}{projeto de pesquisa}, 
+		colorlinks=true,       		    % false: boxed links; true: colored links
+    	linkcolor=blue,          		% color of internal links
+    	citecolor=blue,        			% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+	urlcolor=blue,
+	bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% ---
+% Posiciona figuras e tabelas no topo da página quando adicionadas sozinhas
+% em um página em branco. Ver https://github.com/abntex/abntex2/issues/170
+\makeatletter
+\setlength{\@fptop}{5pt} % Set distance from top of page to first float
+\makeatother
+% ---
+
+% ---
+% Possibilita criação de Quadros e Lista de quadros.
+% Ver https://github.com/abntex/abntex2/issues/176
+%
+\newcommand{\quadroname}{Table}
+\newcommand{\listofquadrosname}{Lista de quadros}
+
+\newfloat[chapter]{quadro}{loq}{\quadroname}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+
+% configurações para atender às regras da ABNT
+\setfloatadjustment{quadro}{\centering}
+\counterwithout{quadro}{chapter}
+\renewcommand{\cftquadroname}{\quadroname\space} 
+\renewcommand*{\cftquadroaftersnum}{\hfill--\hfill}
+
+\setfloatlocations{quadro}{hbtp} % Ver https://github.com/abntex/abntex2/issues/176
+% ---
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.30cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+
+
+
+%% ---
+%% Símbolos matemáticos (pode mexer)
+%% ---
+%\newcommand{\matr}[1]{\bm{#1}}
+%\newcommand{\sig}{\matr{\sigma}}
+%\newcommand{\pd}[2]{\dfrac{\partial{#1}}{\partial{#2}}}
+%\newcommand{\EE}{\matr{\dot{E}}}
+%\newcommand{\EEp}{\matr{\dot{E}}^{\prime}}
+%\newcommand{\EEm}{\dot{E}_m}
+%\newcommand{\EEq}{\dot{E}_{eq}}
+%\newcommand{\epsG}{\matr{\dot{\epsilon}}_G}
+%\newcommand{\eps}[1]{\matr{\dot{\epsilon}}^{#1}}
+%\newcommand{\Sig}{\matr{\Sigma}}
+
+% ----
+% INÍCIO DO DOCUMENTO
+% ----
+\begin{document}
+
+% Seleciona o idioma do documento (conforme pacotes do babel)
+% \selectlanguage{english}
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
+
+\DoubleSpacing
+
+
+
+
+
+
+% Folha de rosto em inglês (FAPESP) feita manualmente
+\begin{center}
+    \large
+    Universidade de São Paulo\\
+    Escola de Engenharia de São Carlos\\
+    Departamento de Engenharia de Estruturas\\[3cm]
+    
+    \Large
+    \textbf{Análise Não-Linear de Estruturas}\\
+    \textbf{Lista 2}\\[3cm]
+    
+    \large
+    Estudante: Diego Dias Veloso\\
+    Professor: PhD. Sérgio Persival Baroncini Proença\\[3cm]
+    
+    \vfill
+    São Carlos, \today
+\end{center}
+\pagebreak
+
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+\pretextual % este comando pode ser comentado caso haja algum erro no compilador
+
+% ---
+% Sumário (OBRIGATÓRIO)
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+
+
+% ----------------------------------------------------------
+% Caso não queira numerar a Introdução
+% ----------------------------------------------------------
+%\chapter*[Introdução]{Introdução}
+%\addcontentsline{toc}{chapter}{Introdução}
+
+\newpage
+\begin{abstract}
+	Este texto tem como objetivo apresentar a análise da instabilidade por ponto limite em uma treliça simples, composta
+	por uma única barra. A análise foi realizada através de uma abordagem analítica,desenvolvida em \textbf{Python}. 
+	A análise permitiu a visualização da trajetória de equilíbrio da estrutura, bem como a diferença entre a medida linear
+	e a medida quadrática de deformação. Os resultados obtidos são apresentados e discutidos ao longo do texto. 
+	
+	Em segundo lugar, também foi realizada a análise da instabilidade de uma cúpula treliçada, para a qual foi utilizado o software
+	\textbf{Ansys}. Para esta análise, o problema foi discretizado pelo Método dos Elementos Finitos (MEF) e a instabilidade foi
+	capturada através da utilização do Método de Comprimento de Arco. Os resultados obtidos são apresentados e discutidos ao longo
+	do texto.
+	\end{abstract}
+
+\newpage
+\section{Discretização pelo MEF}
+
+A seguir, serão realizados os desenvolvimentos teóricos das formulações matemáticas
+do problema de elasticidade. 
+
+
+\subsection{Princípio dos Trabalhos Virtuais (PTV)}
+
+Partindo do (PTV), será obtida a formulação de equilíbrio em sua forma variacional, também denominada de 
+formulação fraca. 
+
+A forma variacional é denominada de forma fraca em função desta não exigir que o 
+equilíbrio seja satisfeito pontualmente, mas sim em média, ao longo do domínio do problema.
+
+Pelo PTV, para uma barra de comprimento L solicitada axialmente, se tem:
+\begin{equation}
+	\int_0^L \sigma(x)\cdot S \cdot \delta u' \, dx = P \cdot \delta u(L)+\int_0^L q(x) \cdot \delta u \, dx \hfill \qquad \forall \delta u
+\end{equation}
+na qual:
+     
+
+% Your modified $SELECTION_PLACEHOLDER$ code
+\begin{itemize}[label=\textperiodcentered, labelsep=0.5em, itemsep=0.1em, left=0pt, labelwidth=0.5em, labelindent=0pt]
+	\item \(\sigma(x)\) : Tensão atuante no ponto x;
+	\item \(S\) : Área da seção transversal da barra;
+	\item  \(L\) : Comprimento da barra;
+	\item \(\delta u\) : Deslocamento virtual;
+	\item \(P\) : Força aplicada na extremidade da barra;
+	\item \(q(x)\): Força distribuída ao longo da barra.
+	\item \(\forall \delta u\) : A equação é válida para qualquer deslocamento virtual.
+\end{itemize}
+
+Substituindo a relação constitutiva  \( \sigma=E\cdot \varepsilon \) e a condição de compatibilidade \(\varepsilon=u' \), tem-se:
+
+\begin{equation}
+\int_0^L E \cdot S \cdot u' \cdot \delta u' \, dx = P \cdot \delta u(L) \hfill \qquad \forall \delta u
+\end{equation}
+
+\subsection{Adoção de soluções aproximativas}
+
+Adotando o Método de Galerkin, ou seja, aproximando a solução para o campo de deslocamentos axiais reais 
+e virtuais por funções de forma iguais, tem-se, respectivamente:
+
+\begin{equation}
+    u^e(x) = u_i^e \cdot N_i^e(x) 
+\end{equation}
+
+\begin{equation}
+    \delta u^e(x) = \delta u_i^e \cdot N_i^e(x) 
+\end{equation}
+na qual:
+\begin{itemize}[label=\textperiodcentered, labelsep=0.5em, itemsep=0.1em, left=0pt, labelwidth=0.5em, labelindent=0pt]
+    \item \(u_i^e\) : Deslocamento axial nodal do nó \textit{i} do elemento \textit{e};
+    \item \(\delta u_i^e\) : Deslocamento axial virtual nodal no nó \textit{i} do elemento \textit{e};
+    \item \(N_i^e(x)\) : Função de forma do nó \textit{i} do elemento \textit{e}.
+\end{itemize}
+
+Substituindo a aproximação na equação de equilíbrio, tem-se:
+\begin{equation}
+\int_0^L E \cdot S \cdot u_i^e \cdot N_i^{'e}(x) \cdot \delta u_j^e \cdot N_j^e('x) \, dx = P \cdot \delta u_i^e \cdot N_i^e(L) \hfill \qquad \forall \delta u
+\end{equation}
+
+Dada a condição \(\forall \delta u_i \), a equação acima pode ser reescrita:
+\begin{equation}
+\int_0^L E \cdot S \cdot u_i^e \cdot N_i^{'e}(x) \cdot N_j^e('x) \, dx = P \cdot N_i^e(L) 
+\end{equation}
+
+Que por sua vez, para a discretização com apenas um elemento, pode ser reescrita na forma matricial:
+\begin{equation}
+\begin{bmatrix}
+    \int_0^L E \cdot S \cdot N_1^{'e} \cdot N_1^{'e} \, dx & \int_0^L E \cdot S \cdot N_1^{'e} \cdot N_2^{'e} \, dx \\
+    \int_0^L E \cdot S \cdot N_2^{'e} \cdot N_1^{'e} \, dx & \int_0^L E \cdot S \cdot N_2^{'e} \cdot N_2^{'e} \, dx
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+    P_1^e\\
+    P_2^e
+    
+\end{bmatrix}
+\label{eq:matricial}
+\end{equation}
+
+Adotando, na presente aplicação, funções de forma de primeira ordem, tem-se:
+\begin{equation}
+	\left\{
+	\begin{array}{l}
+		N_1^e = \frac{x}{L} \quad \rightarrow \quad N_1^{'e} = \frac{1}{L} \\
+		N_2^e = \frac{L-x}{L} \quad \rightarrow \quad N_2^{'e} = \frac{-1}{L}
+	\end{array}
+	\right.
+\end{equation}
+
+Substituindo as derivadas das funções de forma acima na Equação \ref{eq:matricial}, se tem a seguinte forma:
+\begin{equation}
+	\frac{EA}{L}
+	\begin{bmatrix}
+		1 & -1 \\
+		-1 & 1
+	\end{bmatrix}
+	\cdot
+	\begin{bmatrix}
+		u_1 \\
+		u_2
+	\end{bmatrix}
+	=
+	\begin{bmatrix}
+		P_1^e\\
+		P_2^e
+	\end{bmatrix}
+\end{equation}
+
+A qual pode ser reescrita em notação dyadica como:
+\begin{equation}
+\mathbf{K} \cdot \vec{\mathbf{u}} = \vec{\mathbf{f}}
+\end{equation}
+\section{Instabilidade de Estruturas}
+O fenômeno de instabilidade em estruturas ocorre quando uma estrutura é submetida a um carregamento que a leva a um estado
+de deslocamento descontrolado, ou seja, a estrutura deixa de ser capaz de suportar o carregamento aplicado. A instabilidade
+pode ser classificada em dois tipos: instabilidade por \textbf{\textit{bifurcação}} e instabilidade por \textbf{\textit{ponto limite}}.
+
+A seguir, um exemplo de instabilidade por ponto limite em uma treliça simples é apresentado.
+
+\subsection{Instabilidade por Ponto Limite}
+Ponto limite de uma estrutura é definido como o ponto a partir do qual existe uma transição da trajetória de equilíbrio
+da estrutura, sem a ocorrência de bifurcação. Tal transição usualmente representa, por exemplo, o ponto a partir do qual
+a estrutura deixa de ser estável e entra em um regime de instabilidade.
+
+A análise da instabilidade por ponto limite em uma treliça simples, composta apenas por uma barra, é possível de ser feita 
+através de uma análise analítica. A seguir, é apresentado o desenvolvimento desta análise, tanto para uma medida Linear de
+deformação, quanto para uma medida quadrática.
+\subsection{Instabilidade por Ponto Limite: Descrição do Problema}
+A treliça é composta por uma única barra de comprimento \(L\), com uma seção transversal de área \(A\), módulo de elasticidade
+\(E\). O apoio do ponto A é de segundo gênero, enquanto o ponto B é fixado apenas na direção horizontal. A carga 
+\(P\) é aplicada verticalmente no ponto B. A configuração da treliça é apresentada na Figura \ref{fig:trelica}.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{trelica.png}
+    \caption{Treliça simples}
+    \label{fig:trelica}
+\end{figure}
+
+\subsubsection{Medida Linear de Deformação}
+Realizando o equilíbrio da treliça, no qual \(N\) é o esforço normal na barra, se tem:
+\begin{equation}
+    N\sin(\alpha) - P = 0
+\end{equation}
+A partir da geometria representada na Figura \ref{fig:trelica}, tem-se que
+\begin{equation}
+    \sin(\alpha) = \frac{h+u}{L}
+\end{equation}
+Substituindo a equação (1) na equação (2), tem-se
+\begin{equation}
+    N \frac{h+u}{L}-P = 0
+\end{equation}
+Inserindo a \textbf{\textit{relação constitutiva}} \(N = EA\cdot\varepsilon_l\), tem-se
+\begin{equation}
+    EA\cdot\varepsilon_l\cdot \frac{h+u}{L}-P = 0
+\end{equation}
+Fazendo uso da \textbf{\textit{medida linear de deformação}}, dada por \(\varepsilon_l = \frac{\Delta L}{L_0}\), tem-se
+\begin{equation}
+    \Delta L = L - L_0 = \sqrt{a^2+h^2}-\sqrt{a^2+\left(h+u\right)^2}
+\end{equation}
+Finalmente, substituindo a equação (4) na equação (3), tem-se a equação que relaciona a carga aplicada P com o deslocamento
+vertical do ponto B, \(u\):
+\begin{equation}
+    \frac{\left[\sqrt{a^2+\left(h+u\right)^2}-\sqrt{a^2+h^2}\right]\cdot\left(h+u\right)}{\sqrt{a^2+\left(h+u\right)^2}}=\frac{PL_0}{EA_0}
+\end{equation}
+
+\subsubsection{Medida Quadrática de Deformação(Deformação de Green-Lagrange)}
+Para a medida quadrática de deformação, todo o desenvolvimento anteriormente apresentado se mantem, com exceção 
+da \textbf{\textit{relação constitutiva}}. Neste caso, a relação constitutiva é dada por \(N = EA\cdot\varepsilon_G\), 
+onde \(\varepsilon_G\) é a deformação de Green-Lagrange, dada por
+\begin{equation}
+	\varepsilon_G = \frac{L^2-L^2_0}{2 L^2_0}
+\end{equation}
+
+Substituindo a relação anterior na \textbf{\textit{relação constitutiva}}, tem-se    
+\begin{equation}
+    N = EA\cdot \varepsilon_G
+\end{equation}
+
+\subsection{Análise Numérica}
+A análise numérica da instabilidade por ponto limite foi realizada através do desenvolvimento
+de código computacional escrito em \textbf{Python}. O código desenvolvido permitiu, além de detectar
+o ponto limite da treliça, a visualização da trajetória de equilíbrio da estrutura, bem como a
+a diferença entre a medida linear e a medida quadrática de deformação. O código desenvolvido é apresentado
+no Apêndice \nameref{ap:codigo}.
+
+Almejando observar a diferença entre ambas as medidas de deformação, foram analisadas diferentes configurações de 
+treliças. Para cada uma, foi adotado um valor de \(h\) tal que a treliça tivesse de sofrer maiores deformações. Na Tabela
+\ref{tab:configuracoes} são apresentadas as configurações adotadas para a análise.
+\begin{table}[h]
+	\centering
+	\caption{Diferentes alturas adotadas para a análise}
+	\begin{tabular}{|c|c|c|}
+		\hline
+		Configuração & \(h (cm)\) \\
+		\hline
+		1 & 2 \\
+		2 & 5 \\
+		3 & 9 \\
+		4 & 13 \\
+		\hline
+	\end{tabular}
+	\label{tab:configuracoes}
+\end{table}
+
+Com relação às propriedades adotadas para a análise, foram adotados os seguintes valores:
+\begin{itemize}
+	\item \(a = 10 cm\)
+	\item \(A = 1.0 cm^2\)
+	\item \(E = 21000 \frac{kN}{cm^2}\)
+\end{itemize}
+
+Os resultados obtidos da análise numérica são apresentados nas Figuras \ref{fig:config1}, \ref{fig:config2}, 
+\ref{fig:config3} e \ref{fig:config4}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=1\textwidth]{h20.png}
+	\caption{Configuração 1}
+	\label{fig:config1}
+\end{figure}
+
+Na análise ilustrada na Figura \ref{fig:config1}, persebe-se que, para a treliça abatida em questão,
+as deformações são pequenas e, portanto, as medidas linear e quadrática são equivalentes.
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{h40.png}
+	\caption{Configuração 2}
+	\label{fig:config2}
+\end{figure}
+
+
+A seguir, são apresentados os resultados para treliças menos abatidas, nas quais as deformações são maiores.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{h70.png}
+	\caption{Configuração 3}
+	\label{fig:config3}
+\end{figure}
+
+\newpage
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{h100.png}
+	\caption{Configuração 4}
+	\label{fig:config4}
+\end{figure}
+
+Agora, para as Figuras \ref{fig:config2},\ref{fig:config3} e \ref{fig:config4}, observa-se que,
+quanto menos abatida a treliça é, maiores foram as deformações necessárias até o ponto de instabilidade e, 
+portanto, foi possível observar a diferença entre ambas medidas de deformação.
+
+Percebe-se que, para maiores deformações, a medida linear de deformação superestima a força nas barras, enquanto a medida
+quadrática ou de Green-Lagrange subestima a força nas barras. Tal comportamento é esperado, uma vez que a medida linear
+deformação é uma aproximação da medida quadrática, sendo, portanto, mais conservadora.
+
+\newpage
+
+\subsection{Energia e Equilíbrio}
+Uma forma mais geral de se descrever o equilíbrio de uma estrutura e sua natureza de estabilidade é através da
+descrição energética. Escrevendo o funcional de energia para uma estrutura, tem-se:
+\begin{equation}
+	\Pi = \mathbb{U} + \mathbb{P} 
+\end{equation}
+onde:
+\begin{itemize}
+	\item \(\mathbb{U}\) : Energia interna;
+	\item \(\mathbb{P}\) : Energia potencial.
+\end{itemize}
+
+Pelo Princípio da Estacionariedade, o equilíbrio de uma estrutura é definido por:
+\begin{equation}
+	\delta \Pi = 0
+\end{equation}
+
+Com relação ao equilíbrio, este pode ser classificado em três tipos: \textbf{\textit{Estável}}, \textbf{\textit{Instável}} e \textbf{\textit{Indiferente}}. Estes são
+melhor ilustrados pela Figura \ref{fig:equilibrio}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=.7\textwidth]{Equilibrio.png}
+	\caption{Natureza do equilíbrio}
+	\label{fig:equilibrio}
+\end{figure}
+Na primeira figura, percebe-se que a estrutura é estável, pois, ao ser deslocada de sua posição de equilíbrio, ela tende a retornar a esta posição. 
+Na segunda figura, a estrutura é instável, pois, ao ser deslocada de sua posição de equilíbrio, ela tende a se afastar cada vez mais desta posição. 
+Por fim, na terceira figura, a estrutura é indiferente, pois, ao ser deslocada de sua posição de equilíbrio, ela permanece na nova posição.
+
+Percebe-se que, se a topologia ilustrada na Figura \ref{fig:equilibrio} representar a energia potêncial de uma estrutura, pode-se descrever
+o equilíbrio da estrutura através da análise da curvatura desta. Se a curvatura for positiva, a estrutura é estável, se for negativa, 
+a estrutura é instável e, se for nula, a estrutura é indiferente. Tal curvatura é definida por:
+\begin{equation}
+	\frac{\partial^2\Pi}{\partial u^2}
+\end{equation}
+Pode-se, ainda, mostrar que a curvatura da energia potencial é diretamente relacionada à matriz de rigidez da estrutura, mais especificamente, à 
+rigidez tangente. Assim, se tem:
+\begin{equation}
+	\mathbf{K}_T=\frac{\partial^2\Pi}{\partial u^2}
+\end{equation}
+Desse modo, a natureza do equilíbrio pode ser descrita pela análise da rigidez tangente da estrutura, como:
+
+\[
+\left\{
+	\begin{array}{l}
+		\text{\textbf{\textit{Estável}}} \quad se \quad \mathbf{K}_T \quad \text{ for positiva definida} \\
+		\text{\textbf{\textit{Instável}}} \quad se \quad \mathbf{K}_T \quad \text{\textbf{não} for positiva definida}
+	\end{array}
+	\right.
+\]
+
+\subsection{Análise de uma Cúpula Treliçada}
+Neste item, a cúpula treliçada ilustrada na Figura \ref{fig:cupula} foi analisada no software \textbf{Ansys}. 
+Para a análise, o problema foi discretizado pelo Método dos Elementos Finitos (MEF) através de elementos de barra. 
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=.7\textwidth]{cupula.jpg}
+	\caption{Cúpula treliçada}
+	\label{fig:cupula}
+\end{figure}
+
+As dimensões estão ilustradas na figura e as propriedades adotadas para a análise são:
+\begin{itemize}
+	\item \(A = 1  \)
+	\item \(E = 10000 \)
+	\item \(P = 100 \)
+\end{itemize}
+\subsubsection{Modelagem da Cúpula}
+Inicialmente, foi realizada a modelagem da geometria da cúpula. Tal processo é descrito a seguir:
+\begin{itemize}
+	\item \textbf{Definição das propriedades físicas} : Definição do módulo de elasticidade e da área da seção;
+	\item \textbf{Definição dos nós} : Criação dos nós da estrutura, através da definição de suas coordenadas;
+	\item \textbf{Definição dos elementos} : Criação de linhas ligando os nós da estrutura;
+	\item \textbf{Definição das condições de Contorno} : Fixação do nó da base da cúpula em todas as direções;
+	\item \textbf{Definição do carregamento} : Aplicação do carregamento no nó superior da cúpula;
+	\item \textbf{Definição da discretização} : Discretização das linhas anteriormente criadas em apenas um elemento;
+	\item \textbf{Definição das diretivas de análise} : Definição da análise pelo método de comprimento de arco.
+	\item \textbf{Execução da análise} : Execução da análise da cúpula.
+	\item \textbf{Análise dos resultados} : Análise dos resultados obtidos.
+\end{itemize}
+\subsubsection{Análise dos Resultados}
+Inicialmente, antes da discussão dos resultados, se faz necessária a introdução conceitual ao tema. A Figura \ref{fig:Trajetória} apresenta a trajetória possível de equilíbrio
+de uma estrutura qualquer. Nela, pode-se observar trechos de equilíbrio estável e instável. 
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=.7\textwidth]{Trajetória.png}
+	\caption{Trajetória de equilíbrio}
+	\label{fig:Trajetória}
+\end{figure}
+Na Figura \ref{fig:Trajetória}, de acordo com \citeonline{Proença}, o trecho de equilíbrio instável é definido entre os pontos limites. Ainda nessa figura, é possível observar
+a ocorrência do \textit{snap-back}, que é definido como o salto de força para um dado deslocamento, diferentemente do \textit{snap-through}, 
+que é o salto de deslocamento para uma dada força. 
+
+Como apontado anteriormente, foi adotado o Método de Comprimento de Arco, o qual permite a captura da instabilidade da estrutura, ao contrário
+do método de Newton-Raphson. Para melhor visualização, os resultados da análise foram exportados do software para tratamento e visualização por meio 
+de código \textbf{Python}. Estes são apresentados na Figura \ref{fig:analisecupula}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=.7\textwidth]{análisecupula.png}
+	\caption{Análise da Cúpula}
+	\label{fig:analisecupula}
+\end{figure}
+Na Figura \ref{fig:analisecupula}, é possível observar a trajetória de equilíbrio da cúpula treliçada, bem como a ocorrência do \textit{snap-back}. Pode-se perceber
+que a estrutura possui dois trechos de equilíbrio instável, o que é característico de uma cúpula treliçada. O primeiro trecho descreve a instabilidade da cúpula
+superior, enquanto o segundo trecho descreve a instabilidade da cúpula inferior. Percebe-se, porém, que o fenômeno de \textit{snap-back} ocorre apenas na cúpula
+inferior e que o comportamento deste segundo é mais complexo que o primeiro. 
+Na ocorrência da segunda instabilidade, enquanto a cúpula inferior se desloca para baixo, a cúpula superior se desloca para cima, o que resulta no ponto de aplicação 
+da força se deslocando para cima.
+
+Comparando o resultado obtido com a análise da mesma estrutura realizada por \citeonline{greco_nonlinear_2006}, percebe-se que os resultados obtidos são condizentes
+com os resultados apresentados pelo autor. 
+
+
+
+\newpage
+\begin{center}
+	\section*{Apêndices}
+\end{center}
+
+\subsubsection*{A - Código Computacional}
+\label{ap:codigo}
+\lstinputlisting[language=Python, basicstyle=\tiny\ttfamily]{Trelica.py}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ---
+% Finaliza a parte no bookmark do PDF
+% para que se inicie o bookmark na raiz
+% e adiciona espaço de parte no Sumário
+% ---
+\phantompart
+
+
+
+
+
+% ---
+% Conclusão (opcional)
+% ---
+%\chapter*[Considerações finais]{Considerações finais}
+%\addcontentsline{toc}{chapter}{Considerações finais}
+
+
+
+
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+
+
+
+
+\newpage
+% ----------------------------------------------------------
+% Referências bibliográficas (OBRIGATÓRIO)
+% ----------------------------------------------------------
+\bibliographystyle{abntex2-alf}
+\bibliography{Lista2.bib}
+
+
+
+
+
+% ----------------------------------------------------------
+% Glossário (opicional)
+% ----------------------------------------------------------
+%
+% Consulte o manual da classe abntex2 para orientações sobre o glossário.
+%
+%\glossary
+
+
+
+
+% ----------------------------------------------------------
+% Apêndices (opicional)
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+%\begin{apendicesenv}
+
+% Imprime uma página indicando o início dos apêndices
+%\partapendices
+
+% ----------------------------------------------------------
+%\chapter{Apêndice 1}
+% ----------------------------------------------------------
+
+%\end{apendicesenv}
+% ---
+
+
+
+% ----------------------------------------------------------
+% Anexos (opcional)
+% ----------------------------------------------------------
+
+% ---
+% Inicia os anexos
+% ---
+%\begin{anexosenv}
+
+% Imprime uma página indicando o início dos anexos
+%\partanexos
+
+% ---
+%\chapter{Anexo 1}
+% ---
+
+%\end{anexosenv}
+
+
+
+
+%---------------------------------------------------------------------
+% INDICE REMISSIVO (opcional)
+%---------------------------------------------------------------------
+
+%\phantompart
+
+%\printindex
+
+\end{document}

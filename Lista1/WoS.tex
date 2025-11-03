@@ -1,0 +1,963 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{latexsym,amsfonts,amssymb,amsthm,amsmath,graphicx,float} % Added 'float' package
+\usepackage{listings} % Added 'listings' package
+\usepackage{enumitem} % Add this line to your preamble
+\usepackage{titlesec}
+\usepackage[portuguese]{babel} % Set the language to Portuguese
+
+
+\titleformat{\subsubsection}[block]{\normalfont}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{1em}{1em} % Adjust vertical spacing
+
+
+\setlength{\parindent}{0in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{0.5in}
+\setlength{\headheight}{-1in}
+
+\renewcommand{\qedsymbol}{}
+\renewenvironment{proof}[1][\proofname]{}{}
+\renewcommand{\abstractname}{Resumo} % Change "Abstract" to "Resumo"
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{titlepage}
+    \centering
+    {\small \bfseries Universidade de São Paulo\\[0.5cm]}
+    {\small \bfseries Escola de Engenharia de São Carlos\\[4cm]}
+
+
+    \vspace*{1in}
+    {\Large\bfseries Análise Não-Linear de Estruturas \\[0.5cm]}
+    {\Large \bfseries Lista 1\\[4cm]}
+    {\large Diego Dias Veloso\\[0.5cm]}
+    {\large Professor: DSc. Sergio Persival Baroncini Proenca\\[4cm]}
+
+    \vfill
+    {\small \bfseries Departamento de Estruturas\\[0.5cm]}
+    {\small \bfseries São Carlos\\[0.5cm]}
+    {\small \bfseries 2024\\[0.5cm]}
+    \vfill
+\end{titlepage}
+
+\newpage
+
+\tableofcontents
+\newpage
+
+\begin{abstract}
+    Este documento apresenta os desenvolvimentos teóricos das formulações matemáticas do problema de elasticidade não-linear. 
+    Partindo do Princípio dos Trabalhos Virtuais (PTV), será obtida a formulação de equilíbrio em sua forma variacional, também denominada de formulação fraca. A partir da forma fraca do problema, soluções aproximativas pelo método dos elementos finitos (MEF) são adotadas e o sistema não-linear de equações na forma \(K(u)\cdot u = f\) é explicitado. Finalmente, são apresentados os métodos da rigidez tangente e da rigidez secante para a resolução do sistema não-linear de equações.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+\section{\fontsize{14}{16}\selectfont Desenvolvimento}
+\hspace{2em} A seguir, serão realizados os desenvolvimentos teóricos das formulações matemáticas
+do problema de elasticidade não-linear. Partindo do Princípio dos Trabalhos Virtuais (PTV),
+será obtida a formulação de equilíbrio em sua forma variacional, também denominada de 
+formulação fraca. 
+
+\vspace{0.5em}
+\hspace{2em}A forma variacional é denominada de forma fraca em função desta não exigir que o 
+equilíbrio seja satisfeito pontualmente, mas sim em média, ao longo do domínio do problema.
+
+\subsection{\fontsize{12}{16}\selectfont Formulação teórica do problema de elasticidade não-linear}
+\vspace{1em}
+
+\hspace{1em}Almejando obter a formulação do equilíbrio para o problema de uma barra solicitada 
+axialmente, ilustrado na Figura \ref{tractionedbar}, as formulações são desenvolvidas a seguir.
+\vspace{1em}
+\begin{figure}[H] % Modified figure placement
+    \centering
+    \includegraphics[width=.6\textwidth]{tractionbar.png} % Uncommented the line
+    \caption{Barra solicitada axialmente}
+    \label{tractionedbar}
+\end{figure}
+
+
+\subsubsection{Obtenção da formulação de equilíbrio em sua forma variacional}
+
+\hspace{1em}Pelo PTV, para uma barra de comprimento L solicitada axialmente, se tem:
+ \vspace{1em}
+\begin{equation}
+W_{\text{int}} = W_{\text{ext}}
+\end{equation}
+
+\vspace{1em}
+\hspace{1em} A qual pode ser expandida para:
+\vspace{1em}
+
+ \begin{equation}
+ \int_0^L \sigma(x)\cdot S \cdot \delta u' \, dx = P \cdot \delta u(L)+\int_0^L q(x) \cdot \delta u \, dx \hfill \qquad \forall \delta u
+ \end{equation}
+ \vspace{1em} % Adds a vertical space of 1em
+ na qual:
+    \vspace{1em}
+
+    % Your modified $SELECTION_PLACEHOLDER$ code
+    \begin{itemize}[label=\textperiodcentered, labelsep=0.5em, itemsep=0.1em, left=0pt, labelwidth=0.5em, labelindent=0pt]
+        \item \(\sigma(x)\) : Tensão atuante no ponto x;
+        \item \(S\) : Área da seção transversal da barra;
+        \item  \(L\) : Comprimento da barra;
+        \item \(\delta u\) : Deslocamento virtual;
+        \item \(P\) : Força aplicada na extremidade da barra;
+        \item \(q(x)\): Força distribuída ao longo da barra.
+        \item \(\forall \delta u\) : A equação é válida para qualquer deslocamento virtual.
+    \end{itemize}
+
+ Para apenas a solicitação apenas pela força concentrada P, tem-se:
+ \vspace{1em}
+
+\begin{equation}
+\int_0^L \sigma(x)\cdot S \cdot \delta u' \, dx = P \cdot \delta u(L) \hfill \qquad \forall \delta u
+\end{equation}
+
+    \vspace{1em} % Adds a vertical space of 1em
+
+    Substituindo a relação constitutiva  \( \sigma=E\cdot \varepsilon \) e a condição de compatibilidade \(\varepsilon=u' \), juntamente com
+    a consideração da não-linearidade do material, definida como \(E(\varepsilon)\):
+
+    \vspace{1em}
+\begin{equation}
+\int_0^L E(\varepsilon) \cdot S \cdot u' \cdot \delta u' \, dx = P \cdot \delta u(L) \hfill \qquad \forall \delta u
+\end{equation}
+
+\vspace{1em} % Adds a vertical space of 1em
+
+\subsubsection{Adoção de soluções aproximativas}
+
+\hspace{1em}Adotando o Método dos Elementos Finitos (MEF) para a solução do problema, 
+a barra é discretizada em elementos finitos. No MEF, as funções aproximativas
+são definidas a partir de coeficientes desconhecidos, os quais são
+multiplicados pelas funções de Lagrange, também denominadas de funções de forma.
+
+\vspace{0.5em}
+\hspace{1em} Aproximando a solução para o campo de deslocamentos axiais reais 
+e virtuais por funções de forma de primeira ordem, tem-se, respectivamente:
+
+\vspace{1em}
+\begin{equation}
+    u^e(x) = u_i^e \cdot N_i^e(x) 
+\end{equation}
+\begin{equation}
+    \delta u^e(x) = \delta u_i^e \cdot N_i^e(x) 
+\end{equation}
+\vspace{0.5em}
+\hspace{1em}na qual:
+\vspace{0.5em}
+
+\begin{itemize}[label=\textperiodcentered, labelsep=0.5em, itemsep=0.1em, left=0pt, labelwidth=0.5em, labelindent=0pt]
+    \item \(u_i^e\) : Deslocamento axial nodal no nó i do elemento e;
+    \item \(\delta u_i^e\) : Deslocamento axial virtual nodal no nó i do elemento e;
+    \item \(N_i^e(x)\) : Função de forma do nó i do elemento e.
+\end{itemize}
+
+\vspace{1em} % Adds a vertical space of 1em
+
+\hspace{1em}Substituindo a aproximação na equação de equilíbrio, tem-se:
+
+\vspace{1em}
+\begin{equation}
+\int_0^L E(\varepsilon) \cdot S \cdot u_i^e \cdot N_i^{'e}(x) \cdot \delta u_j^e \cdot N_j^e('x) \, dx = P \cdot \delta u_i^e \cdot N_i^e(L) \hfill \qquad \forall \delta u
+\end{equation}
+\vspace{1em} % Adds a vertical space of 1em
+
+\hspace{1em}Dada a condição \(\forall \delta u_i \), a equação acima pode ser reescrita:
+
+\vspace{1em}
+\begin{equation}
+\int_0^L E(\varepsilon) \cdot S \cdot u_i^e \cdot N_i^{'e}(x) \cdot N_j^e('x) \, dx = P \cdot N_i^e(L) 
+\end{equation}
+
+\vspace{1em}
+\hspace{1em}Que por sua vez, para a discretização com apenas um elemento, pode ser reescrita na forma matricial:
+    \vspace{1em}
+
+\begin{equation}
+\begin{bmatrix}
+    \int_0^L E(\varepsilon) \cdot S \cdot N_1^{'e} \cdot N_1^{'e} \, dx & \int_0^L E(\varepsilon) \cdot S \cdot N_1^{'e} \cdot N_2^{'e} \, dx \\
+    \int_0^L E(\varepsilon) \cdot S \cdot N_2^{'e} \cdot N_1^{'e} \, dx & \int_0^L E(\varepsilon) \cdot S \cdot N_2^{'e} \cdot N_2^{'e} \, dx
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+    P_1^e\\
+    P_2^e
+    
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}A equação acima pode ser generalizada e escrita de forma matricial da seguinte forma:
+
+\vspace{1em}
+\begin{equation}
+\mathbf{K(\varepsilon)} \cdot \vec{\mathbf{u}} = \vec{\mathbf{f}}
+\end{equation}
+
+\vspace{1em}
+\hspace{1em}Impondo a condição de compatibilidade \(\varepsilon=u' \), tem-se:
+    \vspace{1em}
+
+\begin{equation}
+        \mathbf{K(u)} \cdot \vec{\mathbf{u}} = \vec{\mathbf{f}}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Restando apenas, para a completa definição do sistema não-linear, a definição da relação constitutiva não-linear \(E(\varepsilon)\). 
+
+\vspace{1em} 
+
+\subsection{\fontsize{12}{16}\selectfont Métodos de solução do sistema não-linear}
+
+\vspace{1em}
+
+\hspace{1em}Definido o sistema não-linear, resta a definição do método de solução do mesmo. Aqui, serão 
+apresentados os métodos da rigidez tangente e da rigidez secante.
+\vspace{1em}
+\subsubsection{Método da rigidez tangente}
+
+
+\vspace{1em}
+
+\hspace{1em}Substituindo a relação constitutiva não-linear em questão, sendo esta:
+
+\vspace{1em}
+\begin{equation}
+    \sigma = \sigma_\infty \left(1 - e^{-\frac{E_0}{\sigma_\infty}\varepsilon}\right)
+\label{constitutiva}
+\end{equation}
+
+\vspace{1em}
+\hspace{1em}Como \(E(\varepsilon) = \frac{d\sigma}{d\varepsilon}\) para o método da rigidez tangente, tem-se:
+\vspace{1em}
+
+\begin{equation}
+    E(\varepsilon) = \frac{d\sigma}{d\varepsilon} = \frac{d}{d\varepsilon}\left(\sigma_\infty \left(1 - e^{-\frac{E_0}{\sigma_\infty}\varepsilon}\right)\right) = E_0 \cdot e^{-\frac{E_0}{\sigma_\infty}\varepsilon}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Para a discretização com um elemento, tem-se:
+
+\vspace{1em}
+\begin{equation}
+\frac{dN_1(x)}{dx}= -\frac{1}{L} \qquad \text{,} \qquad \frac{dN_2(x)}{dx}= \frac{1}{L}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Assim, a matriz de rigidez para um elemento de comprimento L é:
+
+\vspace{1em}
+\begin{equation}
+\begin{bmatrix}
+    \int_0^L E_0 \cdot e^{-\frac{E_0}{\sigma_\infty}\varepsilon} \cdot S \cdot (-\frac{1}{L}) \cdot (-\frac{1}{L}) \, dx & \int_0^L E_0 \cdot e^{-\frac{E_0}{\sigma_\infty}\varepsilon} \cdot S \cdot (-\frac{1}{L}) \cdot (\frac{1}{L}) \, dx \\
+    \int_0^L E_0 \cdot e^{-\frac{E_0}{\sigma_\infty}\varepsilon} \cdot S \cdot (\frac{1}{L}) \cdot (-\frac{1}{L}) \, dx & \int_0^L E_0 \cdot e^{-\frac{E_0}{\sigma_\infty}\varepsilon} \cdot S \cdot (\frac{1}{L}) \cdot (\frac{1}{L}) \, dx
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+    P_1^e\\
+    P_2^e
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}A matriz \( \mathbf{K(u)} \) pode ser simplificada para:
+
+\vspace{1em}
+\begin{equation}
+\frac{E_0 \cdot S}{L^2}\cdot \int_0^L e^{-\frac{E_0}{\sigma_\infty}\varepsilon}dx \cdot
+\begin{bmatrix}
+    1 & -1 \\
+    -1 & 1
+\end{bmatrix}
+\end{equation}
+
+\vspace{1em}
+\hspace{1em}Como a aproximação adotada para o campo de deslocamentos é linear, tem-se:
+\vspace{1em}
+
+\begin{equation}
+\varepsilon = \frac{du}{dx}= \frac{u_2-u_1}{L}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Portanto, a matriz de rigidez assume a forma:
+
+\vspace{1em}
+\begin{equation}
+\frac{E_0 \cdot S}{L^2}\cdot \int_0^L e^{-\frac{E_0 \cdot(u_2-u_1)}{\sigma_\infty \cdot  L}}dx \cdot
+\begin{bmatrix}
+    1 & -1 \\
+    -1 & 1
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}A equação acima pode, ainda, ser reescrita como:
+
+\vspace{1em}
+\begin{equation}
+\frac{E_0 \cdot S}{L}\cdot  e^{-\frac{E_0 \cdot(u_2-u_1)}{\sigma_\infty \cdot  L}} \cdot
+\begin{bmatrix}
+    1 & -1 \\
+    -1 & 1
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}E, finalmente, o sistema de quações não-lineares para a discretização com um único elemento é:
+
+\vspace{1em}
+\begin{equation}
+\frac{E_0 \cdot S}{L}\cdot  e^{-\frac{E_0 \cdot(u_2-u_1)}{\sigma_\infty \cdot L}} \cdot
+\begin{bmatrix}
+    1 & -1 \\
+    -1 & 1
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2
+\end{bmatrix}
+=
+\begin{bmatrix}
+    P_1^e\\
+    P_2^e
+\end{bmatrix}
+\label{system 1 elements}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Ampliando a formulação para uma discretização com dois elementos, tem-se:
+
+\vspace{1em}
+\begin{equation}
+\frac{2 E_0  S}{L}\cdot
+\begin{bmatrix}
+    e^{-\frac{2E_0 \cdot(u_2-u_1)}{\sigma_\infty \cdot L}} \cdot & -e^{-\frac{2E_0 \cdot(u_2-u_1)}{\sigma_\infty \cdot L}} & 0 \\
+    -e^{-\frac{2E_0 \cdot(u_2-u_1)}{\sigma_\infty \cdot L}} & e^{-\frac{2E_0 \cdot(u_2-u_1)}{\sigma_\infty \cdot L}} + e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}} & -e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}} \\
+    0 & -e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}} & e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}}
+
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2 \\
+    u_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+    P_1^e\\
+    P_2^e\\
+    P_3^e
+\end{bmatrix}
+\label{system 2 elements}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Impondo-se a condição de contorno na equação \eqref{system 1 elements}, o sistema
+não-linear a ser resolvido para a discretização com um elemento é:
+
+\vspace{1em}
+\begin{equation}
+\frac{E_0 \cdot S}{L}\cdot  e^{-\frac{E_0 \cdot u_2}{\sigma_\infty \cdot L}} \cdot
+\begin{bmatrix}
+    1 & 0 \\
+    0 & 1
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2
+
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0\\
+    P_2^e
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Impondo-se a condição de contorno na equação \eqref{system 2 elements}, o sistema
+não-linear a ser resolvido para a discretização com dois elementos é:
+
+\vspace{1em}
+\begin{equation}
+\frac{2 E_0  S}{L}\cdot
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & e^{-\frac{2E_0 \cdot u_2}{\sigma_\infty \cdot L}} + e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}} & -e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}} \\
+    0 & -e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}} & e^{-\frac{2E_0 \cdot(u_3-u_2)}{\sigma_\infty \cdot L}}
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2 \\
+    u_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0\\
+    0\\
+    P_3^e
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Cabe aqui ressaltar que a mesma matriz de rigidez tangente poderia ter sido obtida
+pelo método comumente empregado na literatura, o qual consiste em obter a matriz de 
+rigidez tangente a partir da matriz de rigidez secante. O método em questão é descrito a seguir.
+\vspace{1em}
+
+\hspace{1em}A partir da equação \eqref{constitutiva}, pode-se escrever:
+\vspace{1em}
+
+\begin{equation}
+    \sigma=E(\varepsilon)\cdot \varepsilon =  \sigma_\infty \left(1 - e^{-\frac{E_0}{\sigma_\infty}\varepsilon}\right)
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Portanto:
+\vspace{1em}
+
+\begin{equation}
+    E(\varepsilon) = \frac{\sigma_\infty \left(1 - e^{-\frac{E_0}{\sigma_\infty}\varepsilon}\right)}{\varepsilon} 
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}A partir da função \(E(\varepsilon)\), a matriz de rigidez secante pode ser obtida.
+\vspace{1em}
+\begin{equation}
+    \sigma_\infty\cdot S \cdot
+    \begin{bmatrix}
+        \frac{(1-e^\frac{E_0 \cdot u_2}{\sigma_\infty \cdot L})}{u_2-u_1}
+    \end{bmatrix}
+    \cdot
+    \begin{bmatrix}
+        1 & -1 \\
+        -1 & 1
+    \end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Com a matriz de rigidez secante obtida, a matriz de rigidez tangente pode ser calculada 
+pela seguinte equação:
+
+\vspace{1em}
+\begin{equation}
+    {{(K_T)}_{ij}} = \frac{\partial K_{im}}{\partial u_j^e} u_m^e+K_{ij} 
+\end{equation}
+\vspace{1em}
+na qual:
+\begin{itemize}[label=\textperiodcentered, labelsep=0.5em, itemsep=0.1em, left=0pt, labelwidth=0.5em, labelindent=0pt]
+    \item \(K_T\) : Matriz de rigidez tangente;
+    \item \(K\) : Matriz de rigidez secante;
+    \item \(u\) : Deslocamento nodal;
+\end{itemize}
+
+\hspace{1em} Finalmente, o método de solução do sistema de equações não-lineares pelo
+método da rigidez tangente pode ser expresso pelo algoritmo a seguir:
+    \[
+    \begin{cases}
+        \text{Definir:} \quad  \vec{\mathbf{u}}=0 \quad\text{e, portanto}\quad E(\varepsilon)=E_0\\
+        \text{Calcular:} \quad \mathbf{K_{Sec_{0}}} \quad \text{e resolver o sistema, achando} \quad \vec{\mathbf{u_0}} \\
+        \text{Calcular:} \quad \vec{\mathbf{R_0}} \quad \text{e resolver o sistema}\quad \mathbf{K_T} \cdot \vec{\mathbf{\delta u_0}}=-\vec{\mathbf{R_0}}  \\
+        \begin{cases}
+        \text{Atualizar:} \quad \vec{\mathbf{u_{k}}}=\vec{\mathbf{u_{k-1}}}+\vec{\mathbf{\delta u_0}} \quad \\
+        \text{Atualizar:} \quad \mathbf{K_T(\mathbf{u_{k}}}) \quad \text{e} \quad \mathbf{K_{Sec}(\mathbf{u_{k}}})\\
+        \text{Calcular:} \quad \vec{\mathbf{R}}=\mathbf{K_{Sec}(\mathbf{u_{k}}})\cdot \vec{\mathbf{u_{k}}}-\vec{\mathbf{f}}\\
+        \text{Resolver:} \quad \mathbf{K_T} \cdot \vec{\mathbf{\delta u}}=-\vec{\mathbf{R}} \\
+        \text{Verificar:} \quad \text{Se }\frac{\|\vec{\mathbf{R}}\|}{\|\vec{\mathbf{f}}\|} < \text{Tolerância} \quad \text{, parar o processo iterativo.}  \\
+        \end{cases}\\
+
+    \end{cases}
+    \]
+\vspace{1em}
+
+\subsubsection{Método da rigidez secante}
+\vspace{1em}
+\hspace{1em}Para o método da rigidez secante, todo o desenvolvimento anteriormente apresentado é válido, com exceção da relação constitutiva \(E(\varepsilon)\). 
+Para este método, a definição  \(E(\varepsilon)\) será distinta, a saber:
+
+\vspace{1em}
+
+\begin{equation}
+E(\varepsilon) = \frac{\sigma_\infty(1-e^\frac{E_0(u_2-u_1)}{\sigma_\infty \cdot L})}{u_2-u_1}
+\end{equation}
+
+\vspace{1em}
+\hspace{1em}Assim, a matriz de rigidez para um elemento de comprimento L, já com a condição de contorno \(u_1=0\) aplicada, é:
+
+\vspace{1em}
+
+\begin{equation}
+\sigma_\infty\cdot S \cdot
+\begin{bmatrix}
+    \frac{(1-e^\frac{E_0 \cdot u_2}{\sigma_\infty \cdot L})}{u_2}
+\end{bmatrix}
+\begin{bmatrix}
+    1 & 0 \\
+    0 & 1
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2
+
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0\\
+    P_2^e
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Também seguindo o procedimento descrito anteriormente
+apresentado, a matriz de rigidez secante para a discretização com dois elementos é
+determinada e o sistema de equações não-lineares a ser resolvido é:
+
+\vspace{1em}
+\begin{equation}
+\sigma_\infty\cdot S \cdot
+\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & \frac{1-e^{-2\frac{E_0(u_2-u_1)}{L\sigma_\infty}}}{u_2-u_1}+\frac{1-e^{-2\frac{E_0(u_3-u_2)}{L\sigma_\infty}}}{u_3-u_2} & -\frac{1-e^{-2\frac{E_0(u_3-u_2)}{L\sigma_\infty}}}{u_3-u_2} \\
+    0 & -\frac{1-e^{-2\frac{E_0(u_3-u_2)}{L\sigma_\infty}}}{u_3-u_2}  & \frac{1-e^{-2\frac{E_0(u_3-u_2)}{L\sigma_\infty}}}{u_3-u_2} 
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+    u_1 \\
+    u_2 \\
+    u_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0\\
+    0\\
+    P_3^e
+\end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+
+\hspace{1em}O método da rigidez secante para resolução do sistema não-linear 
+envolve a utilização, como primeira aproximação para
+o campo de deslocamentos, \(\vec{\mathbf{u}}=0\) e, portanto,
+    \(E(\varepsilon)=E_0\). Com a matriz de rigidez inicial \(\mathbf{K_0}\) calculada,
+o sistema é resolvido e a solução \(\vec{\mathbf{u_0}}\) é obtida. 
+
+\vspace{1em}
+
+\hspace{1em}A partir da solução, a matriz de rigidez é atualizada e o sistema é resolvido novamente,
+obtendo-se a solução \(\vec{\mathbf{u_1}}\). O processo é repetido até que a norma 
+do vetor de resíduos ou desbalanceamento mecânico \(\vec{\mathbf{R}}\) 
+seja menor que a tolerância estabelecida.
+
+    \vspace{1em}
+\hspace{1em} Finalmente, o método de solução do sistema de equações não-lineares pelo
+método da rigidez secante pode ser expresso pelo algoritmo a seguir:
+    \[
+    \begin{cases}
+        \text{Definir:} \quad  \vec{\mathbf{u}}=0 \quad\text{e, portanto}\quad E(\varepsilon)=E_0\\
+        \text{Calcular:} \quad \mathbf{K_0} \quad \text{e resolver o sistema, achando} \quad \vec{\mathbf{u_0}} \\
+        \begin{cases}
+        \text{Atualizar:} \quad \mathbf{K(\mathbf{u_{k-1}}}) \quad \\
+        \text{Resolver:} \quad \mathbf{K(\mathbf{u_{k-1}}})\cdot \vec{\mathbf{u_k}}=\vec{\mathbf{f}} \\
+        \text{Calcular:} \quad  \vec{\mathbf{R}}=\mathbf{K(\mathbf{u_{k}}})\cdot \vec{\mathbf{u_{k}}}-\vec{\mathbf{f}}\\
+        \text{Verificar:} \quad \text{Se }\frac{\|\vec{\mathbf{R}}\|}{\|\vec{\mathbf{f}}\|} < \text{Tolerância} \quad \text{, parar o processo iterativo.}  \\
+        \end{cases}\\
+
+    \end{cases}
+    \]
+
+
+\subsection{\fontsize{12}{16}\selectfont Resolução do problema}
+
+\vspace{1em}
+
+\hspace{1em}Considere um tirante prismático de comprimento L, fixo numa extremidade e livre na
+outra. Nesta extremidade atua uma força concentrada P de tração. O comportamento
+elástico não-linear do material é descrito pela seguinte relação constitutiva: 
+\begin{figure}[H] % Modified figure placement
+    \centering
+    \includegraphics[width=.7\textwidth]{relacao.png} % Uncommented the line
+    \caption{Relação constitutiva}
+\end{figure}
+
+\hspace{1em}Tendo por base o exemplo das notas de aula, adote valores numéricos para as grandezas
+geométricas e de material envolvidas, bem como para a força aplicada e tolerância em
+relação ao erro no equilíbrio (empregue duas definições e normas para realizar esse
+controle).
+\subsection*{}
+\hspace{1em}a) Empregando o elemento finito genérico de dois nós, com aproximação linear
+para o campo de deslocamentos axiais, apresente o sistema não-linear de relações
+de equilíbrio decorrente da aplicação do MEF para duas discretizações: uma com
+um único elemento e outra com dois elementos finitos;
+
+\vspace{1em}
+\hspace{1em}b) Explicite as matrizes de rigidez secante e tangente para o elemento finito
+genérico;
+
+
+\vspace{1em}
+\hspace{1em}c) Ainda tomando por base o exemplo das notas de aula, para a discretização com
+um único elemento apresente a sequência iterativa de cálculo do deslocamento
+na extremidade livre da barra, em correspondência a certa intensidade de força
+aplicada, aplicando os métodos da rigidez secante e da rigidez tangente para a
+resolução do sistema não-linear de equações
+
+\vspace{1em}
+
+\hspace{1em} Os valores adotados para a solução do problema são resumidos na Tabela \ref{tab:dados}.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{Parâmetro} & \textbf{Valor} \\ \hline
+        Comprimento ($L$) & 1 m \\ \hline
+        Área da seção transversal ($S$) & 0.02 m² \\ \hline
+        Módulo de elasticidade inicial ($E_0$) & 2 GPa \\ \hline
+        Tensão limite (\(\sigma_\infty\)) & 400 MPa \\ \hline
+        Força aplicada ($P$) & 5 kN \\ \hline
+        Tolerância de erro & \(10^{-3}\) \\ \hline
+    \end{tabular}
+    \caption{Dados utilizados na resolução do problema}
+    \label{tab:dados}
+\end{table}
+
+\subsubsection{\fontsize{12}{16}\selectfont Método da rigidez secante}
+\hspace{1em}Considerando-se os valores utilizados para a resolução do problema,
+a matriz de rigidez secante para o primeiro passo é definida e, portanto, o sistema
+de equações lineares a ser resolvido toma a forma:
+
+\vspace{1em}
+
+\begin{equation}
+    \begin{bmatrix}
+        40 & 0 \\
+        0 & 40
+    \end{bmatrix}
+    \begin{bmatrix}
+        u_1 \\
+        u_2
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0 \\
+        5
+    \end{bmatrix}
+    \quad \Rightarrow \quad
+    u^{(1)} =
+    \begin{bmatrix}
+        0 \\
+        0.125
+    \end{bmatrix}
+\end{equation}
+
+\vspace{1em}
+
+\hspace{1em}Com a solução do primeiro passo, a matriz de rigidez secante é atualizada e
+o primeiro vetor de resíduos é calculado. 
+
+\vspace{1em}
+\begin{equation}
+    K(u^{(1)}) =
+    \begin{bmatrix}
+        29.7432 & 0 \\
+        0 & 29.7432
+    \end{bmatrix}
+\end{equation}
+\vspace{1em}
+\begin{equation}
+    R^{(1)} = K(u^{(1)}) \cdot u^{(1)} - f 
+\end{equation}
+\vspace{1em}
+\begin{equation}
+    R^{(1)} = 
+    \begin{bmatrix}
+        29.7432 & 0 \\
+        0 & 29.7432
+    \end{bmatrix}
+    \begin{bmatrix}
+        0 \\
+        0.125
+    \end{bmatrix}
+    -
+    \begin{bmatrix}
+        0 \\
+        5
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0 \\
+        -1.2820
+    \end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Calculando o erro do equilíbrio \(\frac{\|R^{(1)}\|}{\|f\|}\), verifica-se 
+que este é maior que a tolerância estabelecida. Portanto, o processo iterativo é 
+perpetuado até que este seja menor que a tolerância. 
+\vspace{0.5em}
+
+\hspace{1em}Almejando otimizar o processo de calculos, foi desenvolvido um código 
+em Python para a resolução do problema. O código é apresentado em anexo.
+\vspace{0.5em}
+
+\hspace{1em}Prossegindo o processo iterativo até que a convergência seja atingida, 
+tem-se:
+\vspace{0.5em}
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Iteração} & \textbf{\(u_2\)} & \textbf{\(\frac{\|R\|}{\|f\|}\)} \\ \hline
+        1 & 0.125 & 0.2564 \\ \hline
+        2 & 0.16810 & 0.0903 \\ \hline
+        3 & 0.18480 & 0.03506 \\ \hline
+        4 & 0.19152 & 0.01409 \\ \hline
+        5 & 0.19426 & 0.00574 \\ \hline
+        6 & 0.19538 & 0.00235 \\ \hline
+        7 & 0.19584 & 0.00096 \\ \hline
+    \end{tabular}
+    \caption{Resultados obtidos pelo método da rigidez secante}
+    \label{tab:secante}
+\end{table}
+
+\vspace{1em}
+Plotando o resultado do processo iterativo, obtem-se a Figura \ref{fig:secante}.
+
+
+\vspace{1em}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.7\textwidth]{secant.png}
+    \caption{Convergência do método da rigidez secante}
+    \label{fig:secante}
+\end{figure}
+\vspace{1em}
+
+\subsubsection{\fontsize{12}{16}\selectfont Método da rigidez tangente}
+
+\vspace{1em}
+
+\hspace{1em}Seguindo o procedimento para a obtenção da solução
+a partir do método da rigidez tangente descrito anteriormente, a solução do sistema não-linear
+ é realizado a seguir. Para o primeiro passo, tem-se:
+\vspace{1em}
+
+\begin{equation}
+    \begin{bmatrix}
+        40 & 0 \\
+        0 & 40
+    \end{bmatrix}
+    \begin{bmatrix}
+        u_1 \\
+        u_2
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0 \\
+        5
+    \end{bmatrix}
+    \quad \Rightarrow \quad
+    u^{(1)} =
+    \begin{bmatrix}
+        0 \\
+        0.125
+    \end{bmatrix}
+\end{equation}
+
+\vspace{1em}
+
+\hspace{1em}Com a solução do primeiro passo, a matriz de rigidez secante é atualizada e
+o primeiro vetor de resíduos é calculado. 
+
+\vspace{1em}
+\begin{equation}
+    K(u^{(1)}) =
+    \begin{bmatrix}
+        29.7432 & 0 \\
+        0 & 29.7432
+    \end{bmatrix}
+\end{equation}
+\vspace{1em}
+\begin{equation}
+    R^{(1)} = K(u^{(1)}) \cdot u^{(1)} - f 
+\end{equation}
+\vspace{1em}
+\begin{equation}
+    R^{(1)} = 
+    \begin{bmatrix}
+        29.7432 & 0 \\
+        0 & 29.7432
+    \end{bmatrix}
+    \begin{bmatrix}
+        0 \\
+        0.125
+    \end{bmatrix}
+    -
+    \begin{bmatrix}
+        0 \\
+        5
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0 \\
+        -1.2820
+    \end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Com o primeiro vetor de deslocamento e resíduos calculados, a matriz de rigidez tangente 
+e acréscimo de deslocamento são calculados, respectivamente, como se segue:
+\vspace{1em}
+
+\begin{equation}
+    K_T(u^{(1)}) =
+    \begin{bmatrix}
+        21.4104 & 0 \\
+        0 & 21.4104
+    \end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\begin{equation}
+    K_T(u^{(1)}) \cdot \delta u^{(1)} = -R^{(1)}
+\end{equation}
+\vspace{1em}
+
+\begin{equation}
+ \delta u^{(1)} = 
+    \begin{bmatrix}
+        0 \\
+        0.0598816
+    \end{bmatrix}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Com o acréscimo de deslocamento calculado, o vetor de deslocamento é atualizado e o processo
+iterativo é repetido até que a convergência seja atingida, ou seja, \(\frac{\|R^{(1)}\|}{\|f\|}\) seja menor que a tolerância.
+Assim como para o método da rigidez secante, foi utilizado o código computacional desenvolvido
+para automatizar os cálculos do método da rigidez tangente. Os resultados obtidos para o método da rigidez tangente são apresentados na Tabela \ref{tab:tangente}.
+
+\vspace{1em}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Iteração} & \textbf{\(\delta u\)} & \textbf{\(u_2\)} & \textbf{\(\frac{\|R\|}{\|f\|}\)} \\ \hline
+        1 & 0.0598 & 0.125& 0.25641    \\ \hline
+        2 & 0.0109 & 0.1848& 0.03482  \\ \hline
+        3 & 0.000312 & 0.1958& 0.00093 \\ \hline
+
+    \end{tabular}
+    \caption{Resultados obtidos pelo método da rigidez tangente}
+    \label{tab:tangente}
+\end{table}
+\vspace{1em}
+
+Plotando o resultado do processo iterativo, obtem-se a Figura \ref{fig:secante}.
+
+
+\vspace{1em}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.7\textwidth]{tangent.png}
+    \caption{Convergência do método da rigidez tangente}
+    \label{fig:secante}
+\end{figure}
+
+\section{\fontsize{14}{16}\selectfont Conclusão}
+\vspace{1em}
+
+\hspace{1em}Foi possível desenvolver a formulação do método da rigidez tangente e da rigidez secante 
+para a resolução do problema não-linear proposto. Perante os resultados obtidos, foi possível observar 
+a diferença entre o número de iterações necessárias para a convergência entre os dois métodos.
+\vspace{1em}
+
+\hspace{1em}Aqui cabe, ainda, verificar a consistência do código computacional desenvolvido. Para tal,
+é calculada analiticamente o máximo da capacidade solicitante da barra, que é dado por:
+\vspace{1em}
+
+\begin{equation}
+    \lim_{\varepsilon \to \infty} \sigma(\varepsilon) = \sigma_\infty
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Portanto, o valor máximo da força solicitante é dado por:
+\vspace{1em}
+
+\begin{equation}
+    P_{max} = \sigma_\infty \cdot S = 400 \times 10^6 \times 0.02 = 8 \times 10^6 \text{ N}
+\end{equation}
+\vspace{1em}
+
+\hspace{1em}Os resultados do código computacional são reproduzidos nas figuras \ref{fig:tangent_lim} e \ref{fig:secant_lim}.
+\vspace{1em}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.7\textwidth]{tangent_lim.png}
+    \caption{Força limite pelo método da rigidez tangente}
+    \label{fig:tangent_lim}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.7\textwidth]{secant_lim.png}
+    \caption{Força limite pelo método da rigidez secante}
+    \label{fig:secant_lim}
+\end{figure}
+\vspace{1em}
+
+\hspace{1em}Além da validação do código computacional desenvolvido, a simulação apresentada anteriormente permitiu observar como em situações limites
+o método da rigidez tangente converge muito mais rapidamente que o método da rigidez secante. Na simulação  anterior, foram necessárias
+173 iterações para a convergência do método da rigidez secante, enquanto que para o método da rigidez tangente foram necessárias apenas 7 iterações.
+
+\newpage
+\section*{\centering \fontsize{14}{16}\selectfont Referências}
+\addcontentsline{toc}{section}{Referências}
+\vspace{1em}
+
+Proença, S. P. B.(2013). \textit{Análise Não-Linear de Estruturas: Notas de Aula} (1th ed.). Universidade de São Paulo.
+
+
+
+\newpage
+
+\section*{\centering \fontsize{14}{16}\selectfont Anexo}
+\addcontentsline{toc}{section}{Anexo}
+\vspace{1em}
+
+\section*{ \fontsize{10}{16}\selectfont Código computacional}
+\addcontentsline{toc}{section}{Código computacional}
+
+\lstinputlisting[language=Python,basicstyle=\tiny \ttfamily]{nonlinear.py}
+
+\end{document}

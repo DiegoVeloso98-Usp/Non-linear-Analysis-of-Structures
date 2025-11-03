@@ -1,0 +1,22 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Greco et al. 2006]{greco_nonlinear_2006}
+\abntrefinfo{Greco et al.}{GRECO et al.}{2006}
+{GRECO, M. et al. Nonlinear positional formulation for space truss analysis.
+\emph{Finite Elements in Analysis and Design}, v.~42, n.~12, p. 1079--1086,
+  ago. 2006.
+ISSN 0168874X.
+Dispon{\'\i}vel em:
+  \url{https://linkinghub.elsevier.com/retrieve/pii/S0168874X06000722}.}
+
+\bibitem[Proença 2013]{Proença}
+\abntrefinfo{Proença}{PROENçA}{2013}
+{PROENçA, S. P.~B. \emph{Análise Não-Linear de Estruturas}. São Carlos ;
+  São Paulo: Universidade de São Paulo, 2013.}
+
+\end{thebibliography}
